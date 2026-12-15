@@ -6,6 +6,18 @@
 > `plugins/dsh-think-zh-expand`（派生基线：`v0.4.8`）。原作者 [@baosfeng](https://github.com/baosfeng)，MIT 许可。
 > 上游版本历史请见上游仓库。
 
+## [1.0.2] - 2026-12-15
+
+### 适配
+
+- **适配** DSH kernel `0.3.0-rc.2`：`peerDependencies` 的
+  `@deepseek-ai/dsh-system-prompt` 由 `^0.1.1-rc.1 || ^0.2.0-rc.2` 升至
+  `^0.3.0-rc.2`，并将误写的非 scoped `cordis` peer 更正为
+  `@deepseek-ai/cordis ~4.2.0`。
+  原因：`^0.2.x` 按 semver 不匹配 `0.3.0-rc.2`，插件会被 0.3 的兼容性门禁跳过。
+  host 半仍只调用 `ctx.systemPrompt.section({ name, order, text })`，该 API 在
+  0.3 中签名未变；client 半仍是 DOM 文本替换，不依赖已变更的宿主服务。
+
 ## [1.0.1] - 2026-09-30
 
 ### 适配
